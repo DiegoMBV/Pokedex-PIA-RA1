@@ -1,0 +1,51 @@
+<UserControl x:Class="FrontendWPF.Views.MasterView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- VISTA MASTER: lista de registros, busqueda, filtro por tipo y eliminar -->
+    <Border Background="White" CornerRadius="10" BorderBrush="{StaticResource Borde}" BorderThickness="1" Padding="16">
+        <DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                <Button DockPanel.Dock="Right" Content="+ Nuevo" Style="{StaticResource Boton}" Click="Nuevo_Click"/>
+                <ComboBox x:Name="cmbTipo" DockPanel.Dock="Right" Width="170" Margin="8,4" SelectionChanged="Filtro_Changed"/>
+                <TextBox x:Name="txtBuscar" Margin="0,4" TextChanged="Buscar_TextChanged" ToolTip="Buscar por nombre o numero"/>
+            </DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                <TextBlock Text="POKEMON" FontWeight="Bold" FontSize="14"/>
+                <TextBlock x:Name="txtContador" HorizontalAlignment="Right" Foreground="Gray"/>
+            </DockPanel>
+            <TextBlock DockPanel.Dock="Bottom" Text="Acciones: doble clic o 'Editar' para abrir el detalle · 'Eliminar' borra el registro" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+            <Grid>
+                <DataGrid x:Name="grid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                          SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="#E2E8F0" RowHeight="30" FontSize="13" BorderThickness="0"
+                          AlternatingRowBackground="#F8FAFC" MouseDoubleClick="Grid_MouseDoubleClick"
+                          EnableRowVirtualization="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                        <DataGridTextColumn Header="#" Binding="{Binding Numero}" Width="50"/>
+                        <DataGridTextColumn Header="NOMBRE" Binding="{Binding Nombre}" Width="2*"/>
+                        <DataGridTextColumn Header="TIPO 1" Binding="{Binding Tipo1}" Width="*"/>
+                        <DataGridTextColumn Header="TIPO 2" Binding="{Binding Tipo2}" Width="*"/>
+                        <DataGridTextColumn Header="TOTAL" Binding="{Binding Total}" Width="60"/>
+                        <DataGridTextColumn Header="PS" Binding="{Binding PS}" Width="50"/>
+                        <DataGridTextColumn Header="ATQ" Binding="{Binding Ataque}" Width="50"/>
+                        <DataGridTextColumn Header="DEF" Binding="{Binding Defensa}" Width="50"/>
+                        <DataGridTextColumn Header="VEL" Binding="{Binding Velocidad}" Width="50"/>
+                        <DataGridCheckBoxColumn Header="LEGEND." Binding="{Binding Legendario}" Width="65"/>
+                        <DataGridTemplateColumn Header="ACCIONES" Width="140">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="Editar" Style="{StaticResource BotonLink}" Click="Editar_Click"/>
+                                        <Button Content="Eliminar" Style="{StaticResource BotonLink}" Foreground="{StaticResource Rojo}" Click="Eliminar_Click"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock x:Name="txtCargando" Text="Cargando..." HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" Foreground="Gray" Visibility="Collapsed"/>
+            </Grid>
+        </DockPanel>
+    </Border>
+</UserControl>

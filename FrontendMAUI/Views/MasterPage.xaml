@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FrontendMAUI.Views.MasterPage"
+             Title="Pokemon" BackgroundColor="#F4F6FA">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+ Nuevo" Clicked="Nuevo_Clicked"/>
+        <ToolbarItem Text="Salir" Clicked="Salir_Clicked"/>
+    </ContentPage.ToolbarItems>
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="12" RowSpacing="8">
+        <SearchBar x:Name="buscador" Placeholder="Buscar..." SearchButtonPressed="Buscar_Pressed" TextChanged="Buscar_TextChanged"/>
+        <HorizontalStackLayout Grid.Row="1" Spacing="8">
+            <Button x:Name="btnTodos" Text="Todos" BackgroundColor="#2563EB" Clicked="Filtro_Clicked" Padding="12,4"/>
+            <Button x:Name="btnLegend" Text="Legendarios" BackgroundColor="#94A3B8" Clicked="Filtro_Clicked" Padding="12,4"/>
+        </HorizontalStackLayout>
+        <Label x:Name="txtContador" Grid.Row="2" TextColor="Gray" FontSize="12"/>
+        <!-- CollectionView con carga diferida (Lazy Loading): pide la siguiente pagina al llegar al final -->
+        <CollectionView x:Name="lista" Grid.Row="3" SelectionMode="Single" SelectionChanged="Lista_SelectionChanged"
+                        RemainingItemsThreshold="5" RemainingItemsThresholdReached="Lista_RemainingItemsThresholdReached">
+            <CollectionView.Footer>
+                <Button Text="Cargar más" BackgroundColor="#E2E8F0" TextColor="Black" Margin="0,6" Clicked="CargarMas_Clicked"/>
+            </CollectionView.Footer>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Eliminar" BackgroundColor="#DC2626" Invoked="Eliminar_Invoked"/>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Border Margin="0,4" Padding="12" StrokeShape="RoundRectangle 10" Stroke="#CBD2DC" BackgroundColor="White">
+                            <Grid ColumnDefinitions="48,*,Auto,Auto" ColumnSpacing="10">
+                                <Border StrokeShape="RoundRectangle 8" BackgroundColor="#E2E8F0" HeightRequest="44" WidthRequest="44" Stroke="Transparent">
+                                    <Label Text="{Binding Numero, StringFormat='#{0}'}" HorizontalOptions="Center" VerticalOptions="Center" FontSize="12"/>
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                    <Label Text="{Binding Nombre}" FontAttributes="Bold" FontSize="15"/>
+                                    <Label FontSize="12" TextColor="Gray">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding Tipo1}"/>
+                                                <Span Text=" · Total "/>
+                                                <Span Text="{Binding Total}"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </VerticalStackLayout>
+                                <Button Grid.Column="2" Text="🗑" BackgroundColor="Transparent" TextColor="#DC2626" FontSize="16" Padding="4" Clicked="EliminarBoton_Clicked"/>
+                                <Label Grid.Column="3" Text="›" FontSize="24" VerticalOptions="Center" TextColor="Gray"/>
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <ActivityIndicator x:Name="cargando" Grid.Row="3" VerticalOptions="End" IsRunning="False" Color="#2563EB"/>
+    </Grid>
+</ContentPage>

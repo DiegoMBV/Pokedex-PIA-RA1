@@ -1,0 +1,8 @@
+**/bin
+**/obj
+**/Logs
+**/Datos/pokedex_dataset.xml
+FrontendWPF
+FrontendMAUI
+FrontendConsola
+capturas

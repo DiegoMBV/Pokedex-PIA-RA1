@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FrontendMAUI.Views.LoginPage"
+             BackgroundColor="#F4F6FA">
+    <Border Margin="30" Padding="26" StrokeShape="RoundRectangle 16" Stroke="#1E2235" StrokeThickness="2"
+            BackgroundColor="White" VerticalOptions="Center">
+        <VerticalStackLayout Spacing="10">
+            <Label Text="LOGIN" FontSize="30" FontAttributes="Bold" HorizontalOptions="Center"/>
+            <Label Text="Pokedex · .NET MAUI" TextColor="Gray" HorizontalOptions="Center"/>
+            <Entry x:Name="txtUsuario" Placeholder="Usuario..." Text="diego"/>
+            <Entry x:Name="txtPassword" Placeholder="Password" IsPassword="True" Completed="Login_Clicked"/>
+            <HorizontalStackLayout HorizontalOptions="End" Spacing="8">
+                <Button x:Name="btnLogin" Text="Login" BackgroundColor="#16A34A" Clicked="Login_Clicked"/>
+                <Button x:Name="btnRegistro" Text="Registrarse" BackgroundColor="#EA8C00" Clicked="Registro_Clicked"/>
+            </HorizontalStackLayout>
+            <ActivityIndicator x:Name="cargando" IsRunning="False" Color="#2563EB"/>
+            <Label x:Name="txtMensaje" TextColor="#DC2626"/>
+        </VerticalStackLayout>
+    </Border>
+</ContentPage>

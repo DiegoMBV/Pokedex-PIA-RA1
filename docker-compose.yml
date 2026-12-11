@@ -1,0 +1,59 @@
+# Despliegue con Docker Compose (punto extra):
+#   - mysql:   base de datos para el modo conectado (EF Code First)
+#   - ollama:  modelo de lenguaje local para el enrutador LLM
+#   - api:     la API REST con JWT (y dentro el servidor MCP)
+# Arrancar:  docker compose up -d --build
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: pokedex-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root1234
+      MYSQL_DATABASE: pokedexdb
+      MYSQL_USER: pokedex
+      MYSQL_PASSWORD: pokedex123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_datos:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot1234"]
+      interval: 5s
+      retries: 20
+
+  ollama:
+    image: ollama/ollama
+    container_name: pokedex-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_modelos:/root/.ollama
+    # Usa la grafica NVIDIA si la hay
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  api:
+    build:
+      context: .
+      dockerfile: BackendController/Dockerfile
+    container_name: pokedex-api
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "5080:5080"
+    environment:
+      Persistencia__Modo: Conectado
+      Persistencia__CadenaConexion: "server=mysql;port=3306;database=pokedexdb;user=pokedex;password=pokedex123;"
+      Mcp__LlmUrl: "http://ollama:11434/v1/chat/completions"
+    volumes:
+      - ./BackendController/Logs:/app/api/Logs
+
+volumes:
+  mysql_datos:
+  ollama_modelos:
